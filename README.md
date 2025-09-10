@@ -1,6 +1,6 @@
 # PNG to JPG Converter
 
-A simple Python script to convert PNG images to JPG format.
+A simple Python script to convert PNG images to JPG, and then remove the successfully converted files.
 
 ## Description
 

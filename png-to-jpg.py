@@ -17,6 +17,8 @@ def convert_png_to_jpg(directory=".", quality=90):
         print(f"Error: Directory '{directory}' not found.")
         return
 
+    converted_files = []
+
     for filename in os.listdir(directory):
         if filename.lower().endswith(".png"):
             png_path = os.path.join(directory, filename)
@@ -38,8 +40,19 @@ def convert_png_to_jpg(directory=".", quality=90):
                     # Save the image as JPG
                     img_to_save.save(jpg_path, "jpeg", quality=quality)
                     print(f"Converted '{png_path}' to '{jpg_path}'")
+                    converted_files.append(png_path)
             except Exception as e:
                 print(f"Could not convert {png_path}: {e}")
+
+    if converted_files:
+        delete_prompt = input("Do you want to delete the original PNG files? (y/n): ").lower()
+        if delete_prompt == 'y':
+            for png_file in converted_files:
+                try:
+                    os.remove(png_file)
+                    print(f"Deleted original PNG file: {png_file}")
+                except Exception as e:
+                    print(f"Could not delete {png_file}: {e}")
 
 # To use this script:
 # 1. Make sure you have Pillow installed:
